@@ -10,21 +10,20 @@ In order to undo the latest executed command, call `Editor:undoLastCommand()`, a
 Executing a command clears the redo buffer.
 
 ## Command Types
-
-**Properties**
-- `EditorCommandNodeRename(NodeList nodeList, string name)` - Sets the name of one or more Nodes to the provided name.
+### Properties
+- `EditorCommandNodeRename(NodeList nodeList, string name)` - Sets the name of one or more Nodes to the provided name. Duplicate names are allowed and will not be resolved.
 - `EditorCommandNodeResize(NodeList nodeList)` - Exits the resizing mode for the provided Nodes and sets their new sizes.
 - `EditorCommandNodeDrag(NodeList nodeList)` - Exits the dragging mode for the provided Nodes and sets their new positions.
 - `EditorCommandNodeMove(NodeList nodeList, Vector2 offset)` - Moves one or more Nodes by the provided offset.
 - `EditorCommandNodeSetProperty(NodeList nodeList, string property, T value)` - Sets a new value for the provided nodes' property.
 - `EditorCommandNodeSetWidgetProperty(NodeList nodeList, string property, T value)` - Sets a new value for the property for the widget of the provided nodes.
 
-**Tree**
+### Tree
 - `EditorCommandNodeAdd(NodeList nodeList, Node parent)` - Attaches one or more Nodes as children of the specified parent.
 - `EditorCommandNodeDelete(NodeList nodeList)` - Removes one or more Nodes from their trees.
 - `EditorCommandNodeSetParent(NodeList nodeList, Node parent)` - Attaches one or more Nodes as children of the specified parent.
 
-**Tree Order**
+### Tree Order
 - `EditorCommandNodeMoveUp(NodeList nodeList)` - Moves one or more Nodes up by one in their parents' node tree order.
 - `EditorCommandNodeMoveDown(NodeList nodeList)` - Moves one or more Nodes down by one in their parents' node tree order.
 - `EditorCommandNodeMoveToTop(NodeList nodeList)` - Moves one or more Nodes to the top in their parents' node tree order. The relative order of the affected Nodes is preserved.
